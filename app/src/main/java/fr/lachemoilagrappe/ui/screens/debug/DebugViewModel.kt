@@ -75,6 +75,7 @@ class DebugViewModel @Inject constructor(
                     is CallAction.Reject -> "REJETÉ" to "Numéro inconnu - appel rejeté"
                     is CallAction.RejectAsTelemarketer -> "DÉMARCHEUR" to "Préfixe réservé aux démarcheurs (ARCEP)"
                     is CallAction.RejectAsHidden -> "MASQUÉ" to "Numéro masqué - appel rejeté"
+                    is CallAction.RejectAsForeign -> "ÉTRANGER" to "Numéro étranger hors contacts - appel rejeté"
                     is CallAction.Block -> "BLOQUÉ" to "Numéro dans la blocklist"
                 }
 

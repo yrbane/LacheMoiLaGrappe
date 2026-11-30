@@ -5,5 +5,6 @@ enum class CallDecision {
     REJECTED,
     REJECTED_TELEMARKETER,
     REJECTED_HIDDEN,
+    REJECTED_FOREIGN,
     BLOCKED
 }

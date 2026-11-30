@@ -18,6 +18,7 @@ LacheMoiLaGrappe est un **bouclier anti-emmerdeurs** pour votre téléphone Andr
 
 - **Démarcheurs ARCEP** : Les 17 préfixes réservés au démarchage (0162, 0163, 0270...) sont bloqués net.
 - **Numéros inconnus** : Pas dans vos contacts ? Pas de sonnerie. Simple, efficace, radical.
+- **Appels de l'étranger** : Un indicatif exotique qui n'est pas dans vos contacts ? Retour à l'envoyeur (l'outre-mer reste le bienvenu).
 - **Numéros masqués** : Ceux qui se cachent derrière un numéro privé n'ont qu'à assumer.
 - **Blocklist** : Les numéros indésirables sont bloqués avec notification.
 - **SMS automatique** : Un message poli est envoyé à l'appelant inconnu pour lui demander de s'identifier.
@@ -48,6 +49,7 @@ LacheMoiLaGrappe est un **bouclier anti-emmerdeurs** pour votre téléphone Andr
 |-----------|-------------|--------|
 | Filtrer les inconnus | Rejeter les appels non-contacts | ON |
 | Bloquer les démarcheurs | Préfixes ARCEP officiels | ON |
+| Bloquer les appels de l'étranger | Indicatifs non français, sauf contacts et liste blanche | ON |
 | Détection phishing | Analyser les SMS malveillants | ON |
 | SMS automatique | Demander l'identité par SMS | OFF |
 | Mode confirmation | Valider le SMS avant envoi | ON |

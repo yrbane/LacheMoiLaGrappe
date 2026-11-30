@@ -30,6 +30,7 @@ class LogCallEventUseCase @Inject constructor(
             is CallAction.Reject -> CallDecision.REJECTED
             is CallAction.RejectAsTelemarketer -> CallDecision.REJECTED_TELEMARKETER
             is CallAction.RejectAsHidden -> CallDecision.REJECTED_HIDDEN
+            is CallAction.RejectAsForeign -> CallDecision.REJECTED_FOREIGN
             is CallAction.Block -> CallDecision.BLOCKED
         }
 
@@ -38,6 +39,7 @@ class LogCallEventUseCase @Inject constructor(
             is CallAction.Reject -> "unknown"
             is CallAction.RejectAsTelemarketer -> "telemarketer"
             is CallAction.RejectAsHidden -> "hidden"
+            is CallAction.RejectAsForeign -> "foreign"
             is CallAction.Block -> "blocklist"
         }
 

@@ -1,0 +1,1 @@
+v1.3.0 - New filter: block calls from abroad (except contacts and allowlist), enabled by default. French overseas numbers remain allowed.

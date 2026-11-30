@@ -17,6 +17,27 @@ class PhoneNumberHelper @Inject constructor() {
         private val SHORT_NUMBER_PREFIXES = setOf("3", "08")
         private val NON_PHONE_CHARS_REGEX = Regex("[^+\\d]")
         private val NON_DIGITS_REGEX = Regex("[^\\d]")
+
+        // Indicatifs français : métropole + outre-mer (Réunion/Mayotte, Guadeloupe, Guyane,
+        // Martinique, Saint-Pierre-et-Miquelon, Wallis-et-Futuna, Nouvelle-Calédonie, Polynésie)
+        private val FRENCH_COUNTRY_CODES = setOf(33, 262, 590, 594, 596, 508, 681, 687, 689)
+    }
+
+    /**
+     * Vérifie si un numéro provient de l'étranger (indicatif non français).
+     * Les territoires d'outre-mer sont considérés comme français.
+     */
+    fun isForeignNumber(phoneNumber: String?): Boolean {
+        if (phoneNumber.isNullOrBlank()) return false
+        val cleaned = phoneNumber.replace(NON_PHONE_CHARS_REGEX, "")
+        if (cleaned.isEmpty()) return false
+
+        return try {
+            phoneUtil.parse(cleaned, DEFAULT_REGION).countryCode !in FRENCH_COUNTRY_CODES
+        } catch (e: NumberParseException) {
+            // Indicatif international inconnu : on le traite comme étranger
+            cleaned.startsWith("+") || cleaned.startsWith("00")
+        }
     }
 
     /**

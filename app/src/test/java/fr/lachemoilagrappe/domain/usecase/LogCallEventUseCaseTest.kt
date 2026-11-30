@@ -40,4 +40,21 @@ class LogCallEventUseCaseTest {
             })
         }
     }
+
+    @Test
+    fun `when logging foreign rejection, entry has foreign decision and reason`() = runTest {
+        val phoneNumber = "+447911123456"
+
+        every { phoneNumberHelper.normalize(phoneNumber) } returns phoneNumber
+        coEvery { contactsRepository.getContactName(phoneNumber) } returns null
+        coEvery { callLogRepository.logCall(any()) } returns 2L
+
+        useCase(phoneNumber, CallAction.RejectAsForeign)
+
+        coVerify {
+            callLogRepository.logCall(match {
+                it.decision == CallDecision.REJECTED_FOREIGN && it.reason == "foreign"
+            })
+        }
+    }
 }

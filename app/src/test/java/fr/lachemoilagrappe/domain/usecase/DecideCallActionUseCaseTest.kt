@@ -46,6 +46,8 @@ class DecideCallActionUseCaseTest {
         coEvery { settingsRepository.getLocalAreaCodePrefix() } returns ""
         coEvery { callLogRepository.getCallCountByNumberSince(any(), any()) } returns 0
         every { phoneNumberHelper.isFixedLine(any()) } returns false
+        coEvery { settingsRepository.getBlockForeignCallsEnabled() } returns true
+        every { phoneNumberHelper.isForeignNumber(any()) } returns false
 
         // PhoneNumberHelper normalize: simulate realistic behavior
         every { phoneNumberHelper.normalize(any()) } answers {
@@ -66,6 +68,79 @@ class DecideCallActionUseCaseTest {
             callLogRepository,
             phoneNumberHelper
         )
+    }
+
+    // === FOREIGN CALLS TESTS ===
+
+    @Test
+    fun `foreign number not in contacts returns RejectAsForeign`() = runTest {
+        every { phoneNumberHelper.isForeignNumber("+447911123456") } returns true
+
+        val result = useCase("+447911123456")
+
+        assertEquals(CallAction.RejectAsForeign, result)
+    }
+
+    @Test
+    fun `foreign number in contacts returns Allow`() = runTest {
+        every { phoneNumberHelper.isForeignNumber("+447911123456") } returns true
+        coEvery { contactsRepository.isNumberInContacts("+447911123456") } returns true
+
+        val result = useCase("+447911123456")
+
+        assertEquals(CallAction.Allow, result)
+    }
+
+    @Test
+    fun `foreign number in allowlist returns Allow`() = runTest {
+        every { phoneNumberHelper.isForeignNumber("+447911123456") } returns true
+        coEvery { userListRepository.isAllowed("+447911123456") } returns true
+
+        val result = useCase("+447911123456")
+
+        assertEquals(CallAction.Allow, result)
+    }
+
+    @Test
+    fun `foreign number is not rejected as foreign when foreign filter is disabled`() = runTest {
+        every { phoneNumberHelper.isForeignNumber("+447911123456") } returns true
+        coEvery { settingsRepository.getBlockForeignCallsEnabled() } returns false
+        coEvery { settingsRepository.getFilterUnknownEnabled() } returns false
+
+        val result = useCase("+447911123456")
+
+        assertEquals(CallAction.Allow, result)
+    }
+
+    @Test
+    fun `foreign number is rejected even when unknown filter is disabled`() = runTest {
+        every { phoneNumberHelper.isForeignNumber("+447911123456") } returns true
+        coEvery { settingsRepository.getFilterUnknownEnabled() } returns false
+
+        val result = useCase("+447911123456")
+
+        assertEquals(CallAction.RejectAsForeign, result)
+    }
+
+    @Test
+    fun `foreign number is rejected even after repeated attempts`() = runTest {
+        every { phoneNumberHelper.isForeignNumber("+447911123456") } returns true
+        coEvery { callLogRepository.getCallCountByNumberSince(any(), any()) } returns 3
+
+        val result = useCase("+447911123456")
+
+        assertEquals(CallAction.RejectAsForeign, result)
+    }
+
+    @Test
+    fun `foreign fixed line is rejected even when fixed lines are allowed`() = runTest {
+        every { phoneNumberHelper.isForeignNumber("+442071234567") } returns true
+        every { phoneNumberHelper.isFixedLine(any()) } returns true
+        coEvery { settingsRepository.getAllowFixedLinesEnabled() } returns true
+
+        val result = useCase("+442071234567")
+
+        assertEquals(CallAction.RejectAsForeign, result)
     }
 
     // === BLOCKLIST TESTS ===

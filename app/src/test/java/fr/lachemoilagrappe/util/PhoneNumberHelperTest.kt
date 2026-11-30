@@ -36,4 +36,40 @@ class PhoneNumberHelperTest {
         assertTrue(helper.isMobileNumber("+33712345678"))
         assertFalse(helper.isMobileNumber("0145678900"))
     }
+
+    @Test
+    fun `isForeignNumber returns true for non French country codes`() {
+        assertTrue(helper.isForeignNumber("+447911123456"))
+        assertTrue(helper.isForeignNumber("00447911123456"))
+        assertTrue(helper.isForeignNumber("+1 202 555 0123"))
+        assertTrue(helper.isForeignNumber("+212612345678"))
+    }
+
+    @Test
+    fun `isForeignNumber returns true for unknown international country code`() {
+        assertTrue(helper.isForeignNumber("+999123456789"))
+    }
+
+    @Test
+    fun `isForeignNumber returns false for French metropolitan numbers`() {
+        assertFalse(helper.isForeignNumber("0612345678"))
+        assertFalse(helper.isForeignNumber("+33612345678"))
+        assertFalse(helper.isForeignNumber("0033145678900"))
+        assertFalse(helper.isForeignNumber("3646"))
+    }
+
+    @Test
+    fun `isForeignNumber returns false for French overseas territories`() {
+        assertFalse(helper.isForeignNumber("+262692123456"))
+        assertFalse(helper.isForeignNumber("+590690123456"))
+        assertFalse(helper.isForeignNumber("+596696123456"))
+        assertFalse(helper.isForeignNumber("+687751234"))
+    }
+
+    @Test
+    fun `isForeignNumber returns false for blank or hidden numbers`() {
+        assertFalse(helper.isForeignNumber(null))
+        assertFalse(helper.isForeignNumber(""))
+        assertFalse(helper.isForeignNumber("Numéro masqué"))
+    }
 }

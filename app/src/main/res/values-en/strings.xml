@@ -46,6 +46,7 @@
     <string name="notification_rejected_title">Call rejected</string>
     <string name="notification_telemarketer_title">Telemarketer blocked</string>
     <string name="notification_hidden_title">Hidden number blocked</string>
+    <string name="notification_foreign_title">Foreign call blocked</string>
 
     <!-- Onboarding -->
     <string name="onboarding_tagline">I\'d rather talk to people who love me, not those who love my wallet</string>

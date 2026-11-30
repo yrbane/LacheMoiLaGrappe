@@ -146,6 +146,7 @@ class LacheMoiLaGrappeScreeningService : CallScreeningService() {
                 is CallAction.Reject,
                 is CallAction.RejectAsTelemarketer,
                 is CallAction.RejectAsHidden,
+                is CallAction.RejectAsForeign,
                 is CallAction.Block -> {
                     setDisallowCall(true)
                     setRejectCall(true)

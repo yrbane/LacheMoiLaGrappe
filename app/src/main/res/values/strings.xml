@@ -46,6 +46,7 @@
     <string name="notification_rejected_title">Appel rejeté</string>
     <string name="notification_telemarketer_title">Démarcheur bloqué</string>
     <string name="notification_hidden_title">Numéro masqué bloqué</string>
+    <string name="notification_foreign_title">Appel de l\'étranger bloqué</string>
 
     <!-- Onboarding -->
     <string name="onboarding_tagline">Je pr\u00e9f\u00e8re avoir au bout du fil les gens qui m\u2019aiment moi, pas ceux qui aiment mon porte-monnaie</string>

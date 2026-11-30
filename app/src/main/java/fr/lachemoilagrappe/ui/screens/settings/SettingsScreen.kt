@@ -130,6 +130,13 @@ fun SettingsScreen(
                 onCheckedChange = viewModel::setBlockHiddenNumbersEnabled
             )
 
+            SwitchSettingsItem(
+                title = "Bloquer les appels de l'étranger",
+                subtitle = "Rejeter les indicatifs étrangers, sauf vos contacts",
+                checked = uiState.blockForeignCallsEnabled,
+                onCheckedChange = viewModel::setBlockForeignCallsEnabled
+            )
+
             HorizontalDivider()
 
             // === FILTRAGE INTELLIGENT ===

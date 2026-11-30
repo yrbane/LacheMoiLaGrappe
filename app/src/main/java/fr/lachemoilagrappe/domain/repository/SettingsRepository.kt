@@ -25,6 +25,10 @@ interface SettingsRepository {
     val allowLocalAreaCodeEnabled: Flow<Boolean>
     val localAreaCodePrefix: Flow<String>
     val autoSmsMode: Flow<SmsMode>
+    val blockForeignCallsEnabled: Flow<Boolean>
+
+    suspend fun setBlockForeignCallsEnabled(enabled: Boolean)
+    suspend fun getBlockForeignCallsEnabled(): Boolean
 
     suspend fun setFilterUnknownEnabled(enabled: Boolean)
     suspend fun setAutoSmsEnabled(enabled: Boolean)

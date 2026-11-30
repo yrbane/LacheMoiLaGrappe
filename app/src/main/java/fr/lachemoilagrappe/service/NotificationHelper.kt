@@ -83,6 +83,11 @@ class NotificationHelper @Inject constructor(
                 context.getString(R.string.notification_hidden_title),
                 "Appel masqué rejeté"
             )
+            is CallAction.RejectAsForeign -> Triple(
+                CHANNEL_REJECTED,
+                context.getString(R.string.notification_foreign_title),
+                "Numéro étranger rejeté : $displayNumber"
+            )
             is CallAction.Block -> Triple(
                 CHANNEL_REJECTED,
                 context.getString(R.string.notification_rejected_title),

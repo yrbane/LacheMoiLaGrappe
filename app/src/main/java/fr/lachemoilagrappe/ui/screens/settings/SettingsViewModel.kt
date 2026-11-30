@@ -30,7 +30,8 @@ data class SettingsUiState(
     val allowFixedLinesEnabled: Boolean = true,
     val allowLocalAreaCodeEnabled: Boolean = false,
     val localAreaCodePrefix: String = "0473",
-    val autoSmsMode: SmsMode = SmsMode.MANUAL
+    val autoSmsMode: SmsMode = SmsMode.MANUAL,
+    val blockForeignCallsEnabled: Boolean = true
 )
 
 @HiltViewModel
@@ -55,7 +56,8 @@ class SettingsViewModel @Inject constructor(
         settingsRepository.allowFixedLinesEnabled,
         settingsRepository.allowLocalAreaCodeEnabled,
         settingsRepository.localAreaCodePrefix,
-        settingsRepository.autoSmsMode
+        settingsRepository.autoSmsMode,
+        settingsRepository.blockForeignCallsEnabled
     ) { values ->
         SettingsUiState(
             filterUnknownEnabled = values[0] as Boolean,
@@ -73,7 +75,8 @@ class SettingsViewModel @Inject constructor(
             allowFixedLinesEnabled = values[12] as Boolean,
             allowLocalAreaCodeEnabled = values[13] as Boolean,
             localAreaCodePrefix = values[14] as String,
-            autoSmsMode = values[15] as SmsMode
+            autoSmsMode = values[15] as SmsMode,
+            blockForeignCallsEnabled = values[16] as Boolean
         )
     }
 .stateIn(
@@ -115,6 +118,12 @@ class SettingsViewModel @Inject constructor(
     fun setBlockTelemarketersEnabled(enabled: Boolean) {
         viewModelScope.launch {
             settingsRepository.setBlockTelemarketersEnabled(enabled)
+        }
+    }
+
+    fun setBlockForeignCallsEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.setBlockForeignCallsEnabled(enabled)
         }
     }
 

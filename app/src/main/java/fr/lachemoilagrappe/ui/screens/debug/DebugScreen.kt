@@ -254,6 +254,7 @@ private fun ResultCard(result: TestResult) {
         is CallAction.Reject -> Warning to "✗"
         is CallAction.RejectAsTelemarketer -> Error to "📞"
         is CallAction.RejectAsHidden -> Error to "❓"
+        is CallAction.RejectAsForeign -> Error to "🌍"
         is CallAction.Block -> Error to "⛔"
     }
 

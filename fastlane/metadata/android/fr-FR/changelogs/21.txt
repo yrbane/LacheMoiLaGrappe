@@ -1,0 +1,1 @@
+v1.3.0 - Nouveau filtre : blocage des appels de l'étranger (sauf contacts et liste blanche), activé par défaut. Les numéros d'outre-mer restent autorisés.

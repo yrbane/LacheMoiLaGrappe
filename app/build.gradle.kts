@@ -33,8 +33,8 @@ android {
         applicationId = "fr.lachemoilagrappe"
         minSdk = 24
         targetSdk = 35
-        versionCode = 20
-        versionName = "1.2.4"
+        versionCode = 21
+        versionName = "1.3.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

@@ -18,6 +18,7 @@ import javax.inject.Inject
  * 1. Blocklist utilisateur → Block
  * 2. Allowlist utilisateur → Allow
  * 3. Préfixes démarcheurs (si activé) → RejectAsTelemarketer
+ * 3.2 Numéro étranger hors contacts (si activé) → RejectAsForeign
  * 4. Contact connu → Allow
  * 5. Inconnu (si filtrage activé) → Reject
  * 6. Sinon → Allow
@@ -83,6 +84,14 @@ class DecideCallActionUseCase @Inject constructor(
             if (isTelemarketerNumber(normalizedNumber, customPrefixes)) {
                 return CallAction.RejectAsTelemarketer
             }
+        }
+
+        // 3.2 Appels de l'étranger : rejetés sauf contacts (prioritaire sur le mode urgence)
+        if (settingsRepository.getBlockForeignCallsEnabled() &&
+            phoneNumberHelper.isForeignNumber(phoneNumber) &&
+            !contactsRepository.isNumberInContacts(phoneNumber)
+        ) {
+            return CallAction.RejectAsForeign
         }
 
         // 3.5 Mode Urgence : si le MÊME numéro inconnu (non bloqué, non démarcheur) appelle 3 fois en moins de 5 minutes

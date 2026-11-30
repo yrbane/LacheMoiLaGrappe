@@ -43,6 +43,7 @@ class SettingsRepositoryImpl @Inject constructor(
         val ALLOW_LOCAL_AREA_CODE_ENABLED = booleanPreferencesKey("allow_local_area_code_enabled")
         val LOCAL_AREA_CODE_PREFIX = stringPreferencesKey("local_area_code_prefix")
         val AUTO_SMS_MODE = stringPreferencesKey("auto_sms_mode")
+        val BLOCK_FOREIGN_CALLS_ENABLED = booleanPreferencesKey("block_foreign_calls_enabled")
     }
 
     private object Defaults {
@@ -61,7 +62,17 @@ class SettingsRepositoryImpl @Inject constructor(
         const val ALLOW_LOCAL_AREA_CODE_ENABLED = false
         const val LOCAL_AREA_CODE_PREFIX = "0473"
         val AUTO_SMS_MODE = SmsMode.MANUAL
+        const val BLOCK_FOREIGN_CALLS_ENABLED = true
     }
+
+    override val blockForeignCallsEnabled: Flow<Boolean> = context.dataStore.data
+        .map { it[Keys.BLOCK_FOREIGN_CALLS_ENABLED] ?: Defaults.BLOCK_FOREIGN_CALLS_ENABLED }
+
+    override suspend fun setBlockForeignCallsEnabled(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.BLOCK_FOREIGN_CALLS_ENABLED] = enabled }
+    }
+
+    override suspend fun getBlockForeignCallsEnabled(): Boolean = blockForeignCallsEnabled.first()
 
     override val filterUnknownEnabled: Flow<Boolean> = context.dataStore.data
         .map { it[Keys.FILTER_UNKNOWN_ENABLED] ?: Defaults.FILTER_UNKNOWN_ENABLED }

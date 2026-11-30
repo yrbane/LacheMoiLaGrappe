@@ -49,6 +49,8 @@ class DecideCallActionIntegrationTest {
         coEvery { settingsRepository.getLocalAreaCodePrefix() } returns ""
         coEvery { callLogRepository.getCallCountByNumberSince(any(), any()) } returns 0
         every { phoneNumberHelper.isFixedLine(any()) } returns false
+        coEvery { settingsRepository.getBlockForeignCallsEnabled() } returns true
+        every { phoneNumberHelper.isForeignNumber(any()) } returns false
     }
 
     @Test
